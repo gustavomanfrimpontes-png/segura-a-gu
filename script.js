@@ -32,7 +32,24 @@ function aumentaFonte(){
 }
 function diminuiFonte(){
    tamanhoFonteAtual = tamanhoFonteAtual - valorSubtraido;
-   document.documentElement.style.fontSize = `${tamanhoFonteAtual}`;
+   document.documentElement.style.fontSize = `${tamanhoFonteAtual}`px`;   
+    }
+}
+
+let conteudo = document.querySelector("main");
+let texto = conteudo.innerText;
+let fala = new SpeechSynthesisUtterance(texto);
+
+fala.lang = "pt-BR";
+fala.onend = finalizarLeitura;
+
+lendo == true {
+speechSynthesis.cancel();
+speechSynthesis.speak(fala);
+}
+function finalizarLeitura(){
+    lendo == false;
+};
 }
 let lendo = false;
 let btnLeitura = document.querySelector("botao-leitura");
